@@ -18,7 +18,7 @@ for all financial changes is mandatory.
 | --- | --- |
 | Resident | View all dues and payment records for their associated flat(s), including pending dues, paid dues, scheduled instalments, outstanding balances, credits, and payment history. The configured monthly instalment is the expected amount; payments take place outside the app, and actual offline amounts may differ and be recorded for administrator review. |
 | Society Committee | Create/manage maintenance dues before issue; record cash, bank transfer, UPI, and cheque payments at the actual amount received; and view the committee collection dashboard. Cannot edit an issued due or correct/reverse a payment. An offline amount mismatch can be recorded and is flagged for administrator review. |
-| Society Administrator | Full financial access within the administered society: create, view, and edit dues and payment records; edit issued dues; record payments; manage overpayment credits; review and approve/reconcile amount mismatches; manually send payment reminders; and correct or reverse incorrectly recorded payments. All financial changes are captured in the audit history. |
+| Society Administrator | Full financial access within the administered society: create, view, and edit dues and payment records; edit issued dues; record payments; manage overpayment credits; review and approve/reconcile amount mismatches; manually send payment reminders; correct or reverse incorrectly recorded payments; and view the complete financial audit history. All financial changes are captured in the audit history. |
 
 ## Access boundaries
 
@@ -40,6 +40,9 @@ for all financial changes is mandatory.
 - Only a society administrator may correct or reverse an incorrectly
   recorded payment.
 - All financial changes must be captured in an audit history.
+- The Society Administrator can view the complete financial audit history within the society they administer.
+- Residents cannot access the complete financial audit history.
+- Society Committee members cannot access the complete financial audit history.
 - Society data must remain isolated.
 - `Edit`, `correct`, and `reverse` are distinct financial concepts that must not be treated as interchangeable. The exact editable fields and correction/reversal workflow are pending product approval, but any financial correction or reversal remains administrator-only.
 - A mismatch is a payment-amount review condition, not permission to bypass the role model. Committee members may record the actual received amount and create the mismatch flag; only the administrator may approve or reconcile it.
@@ -63,6 +66,10 @@ for all financial changes is mandatory.
   association(s).
 - A committee member's dues-management, payment-recording, and dashboard
   access is limited to the society where that member has the committee role.
+- Committee member access to resident and flat information must be limited to
+  operational needs for dues management, payment recording and the collection
+  dashboard. Personal or financial details beyond those needs must not be
+  exposed.
 - Committee members may create/manage dues before issue, but cannot edit a
   due after it has been issued. Issued-dues edits are administrator-only.
 - Committee members can record actual offline payments, including an amount
@@ -109,7 +116,7 @@ Legend: **Confirmed** means explicitly selected as a product requirement;
 | Review/approve/reconcile amount mismatch | No | No: administrator review required | Confirmed: yes |
 | Manage overpayment credits | View own flat's credit | Operational visibility within assigned society; editing authority pending | Confirmed: yes |
 | Manually send payment reminders | No | Not confirmed | Confirmed: yes |
-| View audit history | No | Not yet defined | Not yet defined; audit history creation is mandatory |
+| View complete financial audit history | No | No | Confirmed: complete history within administered society |
 | Hard-delete financial records | No | Not approved | Not approved |
 | View committee collection dashboard | No | Confirmed: total dues, collected amount, pending amount, and flat-wise status | Financial visibility is confirmed; administrator use of the same dashboard is a UI decision |
 | Manage society configuration | No | Pending | Confirmed: within administered society; exact settings pending |
@@ -182,9 +189,10 @@ reversal, approval, or audit requirements. Hard deletion is not approved.
   balances are recalculated if the original payment is corrected or reversed.
 - Reminder delivery channel(s), message template/content, and delivery
   confirmation.
-- Audit-history retention period, visibility permissions, and any additional
-  metadata beyond actor, timestamp, action, and before/after values where
-  applicable. The requirement to audit all financial changes is confirmed.
+- Audit-history retention period and any additional metadata beyond actor,
+  timestamp, action, and before/after values where applicable. Administrator
+  access to the complete financial audit history is confirmed; Resident and
+  Committee access is not included.
 - Exact calculation rules for dashboard metrics and treatment of credits,
   mismatches, and reversed records.
 
@@ -194,9 +202,9 @@ reversal, approval, or audit requirements. Hard deletion is not approved.
 2. **Resident scoping:** A resident sees only the flat(s) explicitly
    associated with them, rather than all flats in a society.
 3. **Committee visibility:** The dashboard includes flat-wise payment status
-   across the committee's society. Access to personal details and individual
-   payment fields should be limited to what the committee needs to fulfil its
-   approved responsibilities.
+   across the committee's society. Access to resident personal information and
+   individual payment fields must remain limited to operational needs for
+   approved dues management, payment recording and collection monitoring.
 4. **Administrator authority:** Administrator financial creation, viewing,
    editing, payment recording, credit management, mismatch reconciliation,
    manual reminders, issued-dues editing, and administrator-only

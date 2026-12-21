@@ -150,14 +150,14 @@ Other confirmed product boundaries remain:
 20. **Reminder recipients:** Can an administrator send reminders one
     resident at a time only, or select a group of residents with outstanding
     dues?
-21. **Audit-history access:** Which roles can view audit entries? The
-    requirement to create an audit entry for every financial change is
-    confirmed; access to the audit history and retention period still need
-    to be defined.
-22. **Audit metadata and retention:** Confirm the retention period and
-    whether audit entries need additional metadata beyond actor, timestamp,
-    action, and before/after values where applicable. The audit history must
-    remain tamper-evident and must not be silently overwritten or deleted.
+21. **Audit-history retention and metadata:** The Society Administrator has
+    complete financial audit-history access within the administered society.
+    Residents and Society Committee members do not have complete audit-history
+    access. The retention period and additional metadata still need approval.
+22. **Audit tamper-evidence and metadata:** Confirm whether audit entries need
+    additional metadata beyond actor, timestamp, action, and before/after
+    values where applicable. The audit history must remain tamper-evident and
+    must not be silently overwritten or deleted.
 23. **Resident credit display:** Where should residents see the credit that
     will be adjusted against the next maintenance cycle?
 24. **Cross-society access:** Confirm membership and administration rules
@@ -191,6 +191,44 @@ Other confirmed product boundaries remain:
     an expected monthly instalment, a different actual offline receipt,
     full settlement, overpayment, credit applied to the next cycle, an amount
     mismatch awaiting review, and administrator correction/reversal.
+
+## UX decisions to resolve
+
+These questions affect screen labels and interaction behavior but do not change
+confirmed MVP scope:
+
+32. **Resident society and flat switching:** Society switching is permitted
+    only if the account belongs to multiple authorised societies. Flat switching
+    is permitted only if the resident has multiple approved flat associations.
+33. **Role switching:** Role switching is permitted only if the account holds
+    multiple authorised roles for the current society. It must not grant
+    permissions from another society or membership.
+34. **Mismatch presentation:** Before UI implementation, define whether a saved
+    mismatch is described as "pending review," "awaiting reconciliation," or
+    another approved state, and whether it is shown in resident history.
+35. **Resident mismatch balances:** Define whether an actual payment awaiting
+    review is provisional or reflected immediately in resident balances and
+    dashboard totals.
+36. **Payment mismatch outcomes:** Define approval and reconciliation outcome
+    labels, including whether mismatch records may be rejected or only
+    reconciled/approved.
+37. **Cheque state labels:** Define whether a cheque appears as recorded,
+    received, cleared or bounced, and which state affects balances.
+38. **Credit presentation:** Confirm whether resident and staff users see
+    available credit separately from outstanding balance and whether it can
+    be partially applied.
+39. **Correction and reversal UI:** Confirm whether ordinary editing and
+    correction are separate controls everywhere, and whether the same reverse
+    confirmation applies to records with an existing credit.
+40. **Reminder UI:** Confirm the delivery channel, template, confirmation text,
+    individual/group recipients and whether delivery status is visible.
+41. **Audit UI:** Confirm which filters or search controls are included for
+    the administrator-only complete financial audit history. The admin-only
+    access decision is confirmed.
+42. **Society onboarding:** Confirm how sign-in, society association and role
+    assignment lead to the first usable dashboard.
+43. **Empty and access states:** Confirm whether a user with no society or flat
+    sees an account-pending screen or a support/contact state.
 
 ## Technical boundary
 
@@ -244,12 +282,15 @@ Other confirmed product boundaries remain:
   and is flagged for administrator review; amount mismatch alone must not
   block recording.
 - Overpayments are carried forward as credit to the next maintenance cycle.
-- The Society Administrator has full financial access, can edit issued dues,
-  reconcile mismatches, and manually send payment reminders; payment
+- The Society Administrator has full financial access, can view the complete
+  financial audit history, edit issued dues, reconcile mismatches, and manually
+  send payment reminders; payment
   correction/reversal is administrator-only.
 - Committee members can manage dues before issue and record actual offline
   payments, but cannot edit issued dues or correct/reverse payments.
 - All financial changes must be captured in an audit history.
+- The Society Administrator can view the complete financial audit history;
+  Residents and Society Committee members cannot access it.
 - MVP payment functionality is tracking only; online payment gateway
   integration is for a later release.
 - Automatic/scheduled reminders, visitor management, complaint management,

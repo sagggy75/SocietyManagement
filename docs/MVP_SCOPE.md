@@ -88,10 +88,11 @@ implementable; they are not approval to add unrelated features:
 - How an overpayment credit is displayed, carried forward, and applied to the
   next maintenance cycle, including the precise balance recalculation if the
   original payment is corrected or reversed after the credit has been applied.
-- Audit-history retention period, who may view audit entries, and any
-  additional audit metadata beyond actor, timestamp, action, and before/after
-  values where applicable. The requirement to maintain an audit history for
-  all financial changes is confirmed.
+- Audit-history retention period and any additional audit metadata beyond
+  actor, timestamp, action, and before/after values where applicable. The
+  requirement to maintain an audit history for all financial changes is
+  confirmed. Society Administrator access to the complete history is confirmed;
+  Resident and Committee access is not included.
 - The exact society configuration and user-management actions available to
   administrators.
 - Reminder delivery channel(s), message content/template, and delivery

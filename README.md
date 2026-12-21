@@ -8,6 +8,9 @@ Documentation and planning workspace for the SocietyManagement project.
 - [MVP scope](docs/MVP_SCOPE.md)
 - [Roles and permissions](docs/ROLES_AND_PERMISSIONS.md)
 - [User flows](docs/USER_FLOWS.md)
+- [Screen inventory](docs/SCREEN_INVENTORY.md)
+- [Navigation flows](docs/NAVIGATION_FLOWS.md)
+- [Wireframes](docs/WIREFRAMES.md)
 - [Open decisions](docs/OPEN_DECISIONS.md)
 
 The documents distinguish confirmed requirements from recommended implementation
